@@ -1,0 +1,43 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "long-horizon-lab"
+version = "0.1.0"
+description = "Deterministic Gymnasium-compatible benchmark suite for studying multi-step AI agent execution, compounding errors, recovery, safety boundaries, and RL under delayed rewards."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+dependencies = [
+    "research-core>=0.1.0",
+    "gymnasium>=1.0.0",
+    "numpy>=1.26.0",
+    "pydantic>=2.7.0",
+]
+
+[project.scripts]
+lhl = "long_horizon_lab.cli:main"
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
+disallow_untyped_defs = true

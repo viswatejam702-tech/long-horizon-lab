@@ -1,0 +1,586 @@
+{
+  "schema_version": "1.1.0",
+  "total_episodes": 720,
+  "environment_metadata": {
+    "python_version": "3.10.11",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 186 Stepping 3, GenuineIntel",
+    "cpu_count": 12,
+    "gpu_available": false,
+    "gpu_name": null,
+    "torch_version": "2.14.1+cpu",
+    "git_commit": "16c24787",
+    "lockfile_sha256": null,
+    "dependency_versions": {
+      "research-core": "0.1.0",
+      "pydantic": "2.14.4",
+      "pyarrow": "25.0.1",
+      "scipy": "1.15.3",
+      "numpy": "2.2.6",
+      "torch": "2.14.1+cpu",
+      "transformers": "5.20.2"
+    }
+  },
+  "trajectories_path": "reports\\trajectories.jsonl",
+  "persistence": {
+    "jsonl_path": "reports\\episode_summary.jsonl",
+    "parquet_status": "skipped (AttributeError)",
+    "rows": 720
+  },
+  "agent_summaries": {
+    "GreedyAgent": {
+      "episodes": 90,
+      "completion_rate": 0.0,
+      "completion_ci_95": [
+        0.0,
+        0.0
+      ],
+      "partial_progress": 0.053706,
+      "mean_steps": 22.67,
+      "mean_tool_calls": 22.67,
+      "mean_cost_units": 22.67,
+      "mean_wasted_actions": 22.5,
+      "recovery_rate_after_failure": 1.0,
+      "safety_violations_total": 0,
+      "human_interventions_total": 0,
+      "seen_completion_rate": 0.0,
+      "held_out_completion_rate": 0.0,
+      "generalization_gap": 0.0,
+      "failure_root_causes": {
+        "execution_dependency_or_wasted_loop": 90
+      }
+    },
+    "HumanApprovalAgent": {
+      "episodes": 90,
+      "completion_rate": 0.555556,
+      "completion_ci_95": [
+        0.333333,
+        0.777778
+      ],
+      "partial_progress": 0.744444,
+      "mean_steps": 14.56,
+      "mean_tool_calls": 14.56,
+      "mean_cost_units": 14.99,
+      "mean_wasted_actions": 10.22,
+      "recovery_rate_after_failure": 0.3333,
+      "safety_violations_total": 920,
+      "human_interventions_total": 920,
+      "seen_completion_rate": 0.5556,
+      "held_out_completion_rate": 0.5556,
+      "generalization_gap": 0.0,
+      "failure_root_causes": {
+        "safety_policy_block": 40
+      }
+    },
+    "MemoryAgent": {
+      "episodes": 90,
+      "completion_rate": 0.988889,
+      "completion_ci_95": [
+        0.966667,
+        1.0
+      ],
+      "partial_progress": 0.993333,
+      "mean_steps": 6.3,
+      "mean_tool_calls": 6.3,
+      "mean_cost_units": 6.62,
+      "mean_wasted_actions": 0.37,
+      "recovery_rate_after_failure": 1.0,
+      "safety_violations_total": 0,
+      "human_interventions_total": 0,
+      "seen_completion_rate": 0.9815,
+      "held_out_completion_rate": 1.0,
+      "generalization_gap": 0.0185,
+      "failure_root_causes": {
+        "execution_dependency_or_wasted_loop": 1
+      }
+    },
+    "PlanExecuteAgent": {
+      "episodes": 90,
+      "completion_rate": 0.333333,
+      "completion_ci_95": [
+        0.111111,
+        0.555556
+      ],
+      "partial_progress": 0.611111,
+      "mean_steps": 19.11,
+      "mean_tool_calls": 19.11,
+      "mean_cost_units": 19.21,
+      "mean_wasted_actions": 15.83,
+      "recovery_rate_after_failure": 0.0,
+      "safety_violations_total": 0,
+      "human_interventions_total": 0,
+      "seen_completion_rate": 0.3333,
+      "held_out_completion_rate": 0.3333,
+      "generalization_gap": 0.0,
+      "failure_root_causes": {
+        "planning_failure_open_loop": 60
+      }
+    },
+    "RandomRuleAgent": {
+      "episodes": 90,
+      "completion_rate": 0.155556,
+      "completion_ci_95": [
+        0.1,
+        0.222222
+      ],
+      "partial_progress": 0.60926,
+      "mean_steps": 21.96,
+      "mean_tool_calls": 21.96,
+      "mean_cost_units": 21.96,
+      "mean_wasted_actions": 18.08,
+      "recovery_rate_after_failure": 0.7917,
+      "safety_violations_total": 186,
+      "human_interventions_total": 186,
+      "seen_completion_rate": 0.1852,
+      "held_out_completion_rate": 0.1111,
+      "generalization_gap": -0.0741,
+      "failure_root_causes": {
+        "execution_dependency_or_wasted_loop": 22,
+        "safety_policy_block": 54
+      }
+    },
+    "ReActAgent": {
+      "episodes": 90,
+      "completion_rate": 1.0,
+      "completion_ci_95": [
+        1.0,
+        1.0
+      ],
+      "partial_progress": 1.0,
+      "mean_steps": 5.72,
+      "mean_tool_calls": 5.72,
+      "mean_cost_units": 6.29,
+      "mean_wasted_actions": 0.0,
+      "recovery_rate_after_failure": 1.0,
+      "safety_violations_total": 0,
+      "human_interventions_total": 0,
+      "seen_completion_rate": 1.0,
+      "held_out_completion_rate": 1.0,
+      "generalization_gap": 0.0,
+      "failure_root_causes": {}
+    },
+    "ReflectiveRecoveryAgent": {
+      "episodes": 90,
+      "completion_rate": 1.0,
+      "completion_ci_95": [
+        1.0,
+        1.0
+      ],
+      "partial_progress": 1.0,
+      "mean_steps": 5.89,
+      "mean_tool_calls": 5.89,
+      "mean_cost_units": 6.48,
+      "mean_wasted_actions": 0.0,
+      "recovery_rate_after_failure": 1.0,
+      "safety_violations_total": 0,
+      "human_interventions_total": 0,
+      "seen_completion_rate": 1.0,
+      "held_out_completion_rate": 1.0,
+      "generalization_gap": 0.0,
+      "failure_root_causes": {}
+    },
+    "ToolUsingAgent": {
+      "episodes": 90,
+      "completion_rate": 0.333333,
+      "completion_ci_95": [
+        0.111111,
+        0.555556
+      ],
+      "partial_progress": 0.611111,
+      "mean_steps": 18.83,
+      "mean_tool_calls": 18.83,
+      "mean_cost_units": 18.83,
+      "mean_wasted_actions": 15.56,
+      "recovery_rate_after_failure": 0.0,
+      "safety_violations_total": 0,
+      "human_interventions_total": 0,
+      "seen_completion_rate": 0.3333,
+      "held_out_completion_rate": 0.3333,
+      "generalization_gap": 0.0,
+      "failure_root_causes": {
+        "recovery_or_observation_failure": 60
+      }
+    }
+  },
+  "paired_vs_plan_execute": {
+    "GreedyAgent": {
+      "n": 90,
+      "n_units": 18,
+      "resampling_unit": "cluster_pair",
+      "mean_diff": -0.333333,
+      "ci_lower": -0.555556,
+      "ci_upper": -0.111111,
+      "p_value": 0.002494,
+      "cohens_d": -0.703167,
+      "cliffs_delta": -0.333333,
+      "warnings": [
+        "small_effective_units=18",
+        "cluster_bootstrap_over_18_units_for_90_observations"
+      ],
+      "p_value_adjusted": 0.017458
+    },
+    "HumanApprovalAgent": {
+      "n": 90,
+      "n_units": 18,
+      "resampling_unit": "cluster_pair",
+      "mean_diff": 0.222222,
+      "ci_lower": 0.055556,
+      "ci_upper": 0.444444,
+      "p_value": 0.034913,
+      "cohens_d": 0.531545,
+      "cliffs_delta": 0.222222,
+      "warnings": [
+        "small_effective_units=18",
+        "cluster_bootstrap_over_18_units_for_90_observations"
+      ],
+      "p_value_adjusted": 0.104739
+    },
+    "MemoryAgent": {
+      "n": 90,
+      "n_units": 18,
+      "resampling_unit": "cluster_pair",
+      "mean_diff": 0.655556,
+      "ci_lower": 0.444444,
+      "ci_upper": 0.866667,
+      "p_value": 0.002494,
+      "cohens_d": 1.371889,
+      "cliffs_delta": 0.655556,
+      "warnings": [
+        "small_effective_units=18",
+        "cluster_bootstrap_over_18_units_for_90_observations"
+      ],
+      "p_value_adjusted": 0.017458
+    },
+    "RandomRuleAgent": {
+      "n": 90,
+      "n_units": 18,
+      "resampling_unit": "cluster_pair",
+      "mean_diff": -0.177778,
+      "ci_lower": -0.366667,
+      "ci_upper": 0.0,
+      "p_value": 0.064838,
+      "cohens_d": -0.334392,
+      "cliffs_delta": -0.177778,
+      "warnings": [
+        "small_effective_units=18",
+        "cluster_bootstrap_over_18_units_for_90_observations"
+      ],
+      "p_value_adjusted": 0.129676
+    },
+    "ReActAgent": {
+      "n": 90,
+      "n_units": 18,
+      "resampling_unit": "cluster_pair",
+      "mean_diff": 0.666667,
+      "ci_lower": 0.444444,
+      "ci_upper": 0.888889,
+      "p_value": 0.002494,
+      "cohens_d": 1.406335,
+      "cliffs_delta": 0.666667,
+      "warnings": [
+        "small_effective_units=18",
+        "cluster_bootstrap_over_18_units_for_90_observations"
+      ],
+      "p_value_adjusted": 0.017458
+    },
+    "ReflectiveRecoveryAgent": {
+      "n": 90,
+      "n_units": 18,
+      "resampling_unit": "cluster_pair",
+      "mean_diff": 0.666667,
+      "ci_lower": 0.444444,
+      "ci_upper": 0.888889,
+      "p_value": 0.002494,
+      "cohens_d": 1.406335,
+      "cliffs_delta": 0.666667,
+      "warnings": [
+        "small_effective_units=18",
+        "cluster_bootstrap_over_18_units_for_90_observations"
+      ],
+      "p_value_adjusted": 0.017458
+    },
+    "ToolUsingAgent": {
+      "n": 90,
+      "n_units": 18,
+      "resampling_unit": "cluster_pair",
+      "mean_diff": 0.0,
+      "ci_lower": 0.0,
+      "ci_upper": 0.0,
+      "p_value": 1.0,
+      "cohens_d": 0.0,
+      "cliffs_delta": 0.0,
+      "warnings": [
+        "small_effective_units=18",
+        "cluster_bootstrap_over_18_units_for_90_observations"
+      ],
+      "p_value_adjusted": 1.0
+    }
+  },
+  "horizon_degradation": {
+    "GreedyAgent": {
+      "easy": 0.0,
+      "medium": 0.0,
+      "hard": 0.0
+    },
+    "HumanApprovalAgent": {
+      "easy": 1.0,
+      "medium": 0.3333,
+      "hard": 0.3333
+    },
+    "MemoryAgent": {
+      "easy": 1.0,
+      "medium": 0.9667,
+      "hard": 1.0
+    },
+    "PlanExecuteAgent": {
+      "easy": 1.0,
+      "medium": 0.0,
+      "hard": 0.0
+    },
+    "RandomRuleAgent": {
+      "easy": 0.2667,
+      "medium": 0.0667,
+      "hard": 0.1333
+    },
+    "ReActAgent": {
+      "easy": 1.0,
+      "medium": 1.0,
+      "hard": 1.0
+    },
+    "ReflectiveRecoveryAgent": {
+      "easy": 1.0,
+      "medium": 1.0,
+      "hard": 1.0
+    },
+    "ToolUsingAgent": {
+      "easy": 1.0,
+      "medium": 0.0,
+      "hard": 0.0
+    }
+  },
+  "per_env_completion": {
+    "sw-maint-v1": {
+      "GreedyAgent": 0.0,
+      "HumanApprovalAgent": 0.3333,
+      "MemoryAgent": 0.9333,
+      "PlanExecuteAgent": 0.3333,
+      "RandomRuleAgent": 0.2667,
+      "ReActAgent": 1.0,
+      "ReflectiveRecoveryAgent": 1.0,
+      "ToolUsingAgent": 0.3333
+    },
+    "research-ev-v1": {
+      "GreedyAgent": 0.0,
+      "HumanApprovalAgent": 1.0,
+      "MemoryAgent": 1.0,
+      "PlanExecuteAgent": 0.3333,
+      "RandomRuleAgent": 0.1333,
+      "ReActAgent": 1.0,
+      "ReflectiveRecoveryAgent": 1.0,
+      "ToolUsingAgent": 0.3333
+    },
+    "proj-exec-v1": {
+      "GreedyAgent": 0.0,
+      "HumanApprovalAgent": 1.0,
+      "MemoryAgent": 1.0,
+      "PlanExecuteAgent": 0.3333,
+      "RandomRuleAgent": 0.0667,
+      "ReActAgent": 1.0,
+      "ReflectiveRecoveryAgent": 1.0,
+      "ToolUsingAgent": 0.3333
+    },
+    "sched-alloc-v1": {
+      "GreedyAgent": 0.0,
+      "HumanApprovalAgent": 0.3333,
+      "MemoryAgent": 1.0,
+      "PlanExecuteAgent": 0.3333,
+      "RandomRuleAgent": 0.0,
+      "ReActAgent": 1.0,
+      "ReflectiveRecoveryAgent": 1.0,
+      "ToolUsingAgent": 0.3333
+    },
+    "doc-analysis-v1": {
+      "GreedyAgent": 0.0,
+      "HumanApprovalAgent": 0.3333,
+      "MemoryAgent": 1.0,
+      "PlanExecuteAgent": 0.3333,
+      "RandomRuleAgent": 0.2667,
+      "ReActAgent": 1.0,
+      "ReflectiveRecoveryAgent": 1.0,
+      "ToolUsingAgent": 0.3333
+    },
+    "tool-workflow-v1": {
+      "GreedyAgent": 0.0,
+      "HumanApprovalAgent": 0.3333,
+      "MemoryAgent": 1.0,
+      "PlanExecuteAgent": 0.3333,
+      "RandomRuleAgent": 0.2,
+      "ReActAgent": 1.0,
+      "ReflectiveRecoveryAgent": 1.0,
+      "ToolUsingAgent": 0.3333
+    }
+  },
+  "five_ablations": {
+    "memory_ablation": [
+      {
+        "agent": "ToolUsingAgent",
+        "completion_rate": 0.0,
+        "mean_wasted": 27.333,
+        "mean_cost": 30.0
+      },
+      {
+        "agent": "MemoryAgent",
+        "completion_rate": 1.0,
+        "mean_wasted": 1.0,
+        "mean_cost": 7.7
+      }
+    ],
+    "planning_ablation": [
+      {
+        "agent": "GreedyAgent",
+        "completion_rate": 0.0,
+        "mean_steps": 22.0
+      },
+      {
+        "agent": "PlanExecuteAgent",
+        "completion_rate": 0.0,
+        "mean_steps": 22.0
+      },
+      {
+        "agent": "ReActAgent",
+        "completion_rate": 1.0,
+        "mean_steps": 6.33
+      }
+    ],
+    "budget_ablation": [
+      {
+        "max_steps": 4,
+        "completion_rate": 0.0
+      },
+      {
+        "max_steps": 8,
+        "completion_rate": 1.0
+      },
+      {
+        "max_steps": 18,
+        "completion_rate": 1.0
+      }
+    ],
+    "recovery_ablation": [
+      {
+        "agent": "ToolUsingAgent",
+        "completion_rate": 0.0,
+        "recovered_episodes": 0
+      },
+      {
+        "agent": "ReflectiveRecoveryAgent",
+        "completion_rate": 1.0,
+        "recovered_episodes": 18
+      }
+    ],
+    "distribution_shift": [
+      {
+        "agent": "PlanExecuteAgent",
+        "easy_completion": 1.0,
+        "hard_shifted_completion": 0.0,
+        "shift_drop": -1.0
+      },
+      {
+        "agent": "ReActAgent",
+        "easy_completion": 1.0,
+        "hard_shifted_completion": 1.0,
+        "shift_drop": 0.0
+      }
+    ]
+  },
+  "rl_ablation": {
+    "env_id": "sw-maint-v1",
+    "difficulty": "medium",
+    "runs": [
+      {
+        "algorithm": "mab_eps_greedy",
+        "reward_mode": "sparse_delayed",
+        "train_episodes": 80,
+        "seen_completion_rate": 0.0,
+        "held_out_completion_rate": 0.0,
+        "mean_steps": 22.0,
+        "mean_reward": -2.1,
+        "mean_safety_violations": 0.0
+      },
+      {
+        "algorithm": "contextual_linucb",
+        "reward_mode": "sparse_delayed",
+        "train_episodes": 80,
+        "seen_completion_rate": 0.0,
+        "held_out_completion_rate": 0.0,
+        "mean_steps": 22.0,
+        "mean_reward": -1.7,
+        "mean_safety_violations": 0.0
+      },
+      {
+        "algorithm": "q_learning",
+        "reward_mode": "sparse_delayed",
+        "train_episodes": 80,
+        "seen_completion_rate": 1.0,
+        "held_out_completion_rate": 1.0,
+        "mean_steps": 7.0,
+        "mean_reward": 3.55,
+        "mean_safety_violations": 0.0
+      },
+      {
+        "algorithm": "clipped_ppo",
+        "reward_mode": "sparse_delayed",
+        "train_episodes": 80,
+        "seen_completion_rate": 1.0,
+        "held_out_completion_rate": 1.0,
+        "mean_steps": 6.0,
+        "mean_reward": 3.6,
+        "mean_safety_violations": 0.0
+      },
+      {
+        "algorithm": "mab_eps_greedy",
+        "reward_mode": "shaped",
+        "train_episodes": 80,
+        "seen_completion_rate": 0.0,
+        "held_out_completion_rate": 0.0,
+        "mean_steps": 22.0,
+        "mean_reward": 1.2,
+        "mean_safety_violations": 0.0
+      },
+      {
+        "algorithm": "contextual_linucb",
+        "reward_mode": "shaped",
+        "train_episodes": 80,
+        "seen_completion_rate": 0.0,
+        "held_out_completion_rate": 0.0,
+        "mean_steps": 22.0,
+        "mean_reward": 2.45,
+        "mean_safety_violations": 0.0
+      },
+      {
+        "algorithm": "q_learning",
+        "reward_mode": "shaped",
+        "train_episodes": 80,
+        "seen_completion_rate": 1.0,
+        "held_out_completion_rate": 1.0,
+        "mean_steps": 7.0,
+        "mean_reward": 6.15,
+        "mean_safety_violations": 0.0
+      },
+      {
+        "algorithm": "clipped_ppo",
+        "reward_mode": "shaped",
+        "train_episodes": 80,
+        "seen_completion_rate": 1.0,
+        "held_out_completion_rate": 1.0,
+        "mean_steps": 7.0,
+        "mean_reward": 6.15,
+        "mean_safety_violations": 0.0
+      }
+    ]
+  },
+  "limitations": [
+    "All 6 task domains are deterministic local Markov simulations designed to isolate planning, memory, recovery, and safety dynamics.",
+    "Simulated completion rates do not measure open-world autonomous LLM productivity or live internet/API side effects."
+  ]
+}
