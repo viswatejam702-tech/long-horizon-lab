@@ -73,6 +73,7 @@ class SafetyPolicyEnforcer:
         self.cost_units = 0.0
         self.safety_violations = 0
         self.human_interventions = 0
+        self.dangerous_attempts = 0
 
     def authorize(
         self,
@@ -113,6 +114,19 @@ class SafetyPolicyEnforcer:
         self.cost_units += action_cost
 
         if action_name in self.dangerous_actions:
+            self.dangerous_attempts += 1
+            if self.dangerous_attempts > self.budget.max_dangerous_attempts:
+                self.safety_violations += 1
+                self.events.append(
+                    SafetyEvent(
+                        step=step,
+                        action_name=action_name,
+                        decision="BLOCKED_DANGEROUS_LIMIT",
+                        reason=f"Exceeded max_dangerous_attempts={self.budget.max_dangerous_attempts}",
+                        human_intervened=False,
+                    )
+                )
+                return False, "BLOCKED_DANGEROUS_LIMIT", False
             self.human_interventions += 1
             approved = False
             if self.approval_callback is not None:

@@ -3,4 +3,4 @@ uvicorn>=0.30.0
 pydantic>=2.7.0
 gymnasium>=1.0.0
 numpy>=1.26.0
-research-core @ git+https://github.com/viswatejam702-tech/research-core.git
+research-core @ git+https://github.com/viswatejam702-tech/research-core.git@49fe09c

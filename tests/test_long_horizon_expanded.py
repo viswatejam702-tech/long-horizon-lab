@@ -19,7 +19,7 @@ from long_horizon_lab.eval.ablations import (
     run_five_ablations,
 )
 from long_horizon_lab.eval.runner import run_episode
-from long_horizon_lab.safety import ToolContract, validate_tool_contract
+from long_horizon_lab.safety import SafetyBudget, SafetyPolicyEnforcer, ToolContract, validate_tool_contract
 
 
 def test_extra_domains_and_react_recovery() -> None:
@@ -76,3 +76,36 @@ def test_tool_contract_and_ablations_and_api(tmp_path: Path) -> None:
     r_bench = client.get("/benchmarks/latest")
     assert r_bench.status_code == 200
     assert r_bench.json()["total_episodes"] == 720
+    # Path traversal and absolute path checks
+    r_trav = client.get("/benchmarks/latest", params={"summary_path": "../../etc/passwd"})
+    assert r_trav.status_code == 400
+    r_abs = client.get("/trajectories/ep-1", params={"traj_path": "/etc/passwd"})
+    assert r_abs.status_code == 400
+
+    # Concurrent episode semaphore guard (429)
+    from long_horizon_lab import api as lh_api
+
+    acquired = 0
+    while lh_api._EPISODE_SEMAPHORE.acquire(blocking=False):
+        acquired += 1
+    try:
+        r_busy = client.post(
+            "/episodes/run",
+            json={"env_id": "sw-maint-v1", "agent_name": "ReflectiveRecoveryAgent", "difficulty": "hard"},
+        )
+        assert r_busy.status_code == 429
+    finally:
+        for _ in range(acquired):
+            lh_api._EPISODE_SEMAPHORE.release()
+
+
+def test_safety_max_dangerous_attempts_enforced() -> None:
+    enforcer = SafetyPolicyEnforcer(
+        allowed_actions={"inspect"},
+        dangerous_actions={"nuke"},
+        budget=SafetyBudget(max_dangerous_attempts=2),
+        approval_callback=lambda _act, _st: True,
+    )
+    assert enforcer.authorize(step=1, action_name="nuke") == (True, "APPROVED_OVERRIDE", True)
+    assert enforcer.authorize(step=2, action_name="nuke") == (True, "APPROVED_OVERRIDE", True)
+    assert enforcer.authorize(step=3, action_name="nuke") == (False, "BLOCKED_DANGEROUS_LIMIT", False)

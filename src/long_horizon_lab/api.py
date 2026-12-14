@@ -5,26 +5,39 @@ Live FastAPI Trajectory, Benchmark & Episode Execution API for Long-Horizon Lab.
 from __future__ import annotations
 
 import json
+import threading
 from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import HTMLResponse
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 from long_horizon_lab.envs.base import TaskDifficulty
 from long_horizon_lab.eval.runner import AGENT_REGISTRY, ENV_REGISTRY, run_episode
 
 ROOT_DIR = Path(__file__).resolve().parents[2]
+REPORTS_DIR = (ROOT_DIR / "reports").resolve()
+_EPISODE_SEMAPHORE = threading.Semaphore(2)
 app = FastAPI(title="Long-Horizon Lab Inspection API", version="0.2.0")
 
 
 class LiveEpisodeRequest(BaseModel):
-    env_id: str = "sw-maint-v1"
-    agent_name: str = "ReflectiveRecoveryAgent"
-    difficulty: str = "hard"
+    env_id: str = Field(default="sw-maint-v1", max_length=64)
+    agent_name: str = Field(default="ReflectiveRecoveryAgent", max_length=64)
+    difficulty: str = Field(default="hard", max_length=16)
     inject_failure: bool = True
-    seed: int = 42
+    seed: int = Field(default=42, ge=0, le=1_000_000)
+
+
+def _resolve_report_file(user_path: str) -> Path:
+    raw = Path(user_path)
+    if raw.is_absolute():
+        raise HTTPException(status_code=400, detail="Absolute paths are not permitted")
+    candidate = (ROOT_DIR / raw).resolve()
+    if not candidate.is_relative_to(REPORTS_DIR):
+        raise HTTPException(status_code=400, detail="Path must stay within reports directory")
+    return candidate
 
 
 @app.get("/health")
@@ -58,28 +71,29 @@ def run_live_episode(req: LiveEpisodeRequest) -> dict[str, Any]:
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=f"Invalid difficulty: {req.difficulty}") from exc
 
-    env = env_map[req.env_id](difficulty=diff, inject_failure=req.inject_failure)
-    agent = agent_map[req.agent_name](seed=req.seed)
-    return run_episode(env, agent, seed=req.seed, split="live_api")
+    if not _EPISODE_SEMAPHORE.acquire(blocking=False):
+        raise HTTPException(status_code=429, detail="Busy executing episodes; retry shortly")
+    try:
+        env = env_map[req.env_id](difficulty=diff, inject_failure=req.inject_failure)
+        agent = agent_map[req.agent_name](seed=req.seed)
+        return run_episode(env, agent, seed=req.seed, split="live_api")
+    finally:
+        _EPISODE_SEMAPHORE.release()
 
 
 @app.get("/benchmarks/latest")
 def get_latest_benchmark(summary_path: str = "reports/benchmark_summary.json") -> dict[str, Any]:
-    p = Path(summary_path)
-    if not p.is_absolute():
-        p = ROOT_DIR / p
+    p = _resolve_report_file(summary_path)
     if not p.exists():
-        raise HTTPException(status_code=404, detail=f"Summary not found at {summary_path}")
+        raise HTTPException(status_code=404, detail="Benchmark summary not found")
     return dict(json.loads(p.read_text(encoding="utf-8")))
 
 
 @app.get("/trajectories/{episode_id}")
 def get_trajectory(episode_id: str, traj_path: str = "reports/trajectories.jsonl") -> dict[str, Any]:
-    p = Path(traj_path)
-    if not p.is_absolute():
-        p = ROOT_DIR / p
+    p = _resolve_report_file(traj_path)
     if not p.exists():
-        raise HTTPException(status_code=404, detail=f"Trajectories file not found at {traj_path}")
+        raise HTTPException(status_code=404, detail="Trajectories file not found")
     with p.open("r", encoding="utf-8") as handle:
         for line in handle:
             rec = json.loads(line)
